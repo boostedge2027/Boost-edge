@@ -296,9 +296,10 @@ $("form").addEventListener("submit",async e=>{
   try{
    const res=await fetch(ENDPOINT,{method:"POST",body:new URLSearchParams({name:$("f-name").value,business:$("f-biz").value,phone:$("f-phone").value,email,plan:$("f-plan").value,message:$("f-msg").value,website:$("f-web").value})});
    const out=await res.json();if(!out.ok)throw 0;
-   $("form").reset();$("status").textContent="Thank you for connecting with us. We will get back to you soon."+(out.sent?" A confirmation email is on its way.":"");
+   $("status").textContent="Thank you for choosing Boost Edge! Your enquiry has been received. Our team will contact you shortly."+(out.sent?" A confirmation email has been sent to your inbox.":"");
   }catch(err){$("status").textContent="Your enquiry may not have reached us. Check your connection and try again."}
-  btn.disabled=false;return;
+  btn.disabled=false;
+   return;
  }
  const t=`New website enquiry for Boost Edge\nName: ${$("f-name").value}\nBusiness: ${$("f-biz").value}\nPhone: ${$("f-phone").value}\nEmail: ${$("f-email").value}\nPackage: ${$("f-plan").value}\nNeeds: ${$("f-msg").value}`;
  $("out").value=t;$("out").style.display="block";
