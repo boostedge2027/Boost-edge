@@ -297,6 +297,7 @@ $("form").addEventListener("submit",async e=>{
    const res=await fetch(ENDPOINT,{method:"POST",body:new URLSearchParams({name:$("f-name").value,business:$("f-biz").value,phone:$("f-phone").value,email,plan:$("f-plan").value,message:$("f-msg").value,website:$("f-web").value})});
    const out=await res.json();if(!out.ok)throw 0;
    $("status").textContent="Thank you for choosing Boost Edge! Your enquiry has been received. Our team will contact you shortly."+(out.sent?" A confirmation email has been sent to your inbox.":"");
+  document.getElementById("form").reset();
   }catch(err){$("status").textContent="Your enquiry may not have reached us. Check your connection and try again."}
   btn.disabled=false;
    return;
